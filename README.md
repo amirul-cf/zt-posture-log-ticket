@@ -386,12 +386,6 @@ curl -u "email@example.com:API_TOKEN" \
 - **Jira Permissions**: Use a dedicated Jira account with minimal permissions (create issues only)
 - **Rate Limiting**: Consider adding rate limiting if you expect high volumes of failed checks
 
-## Cost Considerations
-
-- **Cloudflare Workers**: Free tier includes 100,000 requests/day
-- **Logpush**: Included with Enterprise Zero Trust plans
-- **Jira API**: Check your Jira plan's API rate limits
-
 ## Advanced Configuration
 
 ### Logpush Filters
@@ -478,25 +472,6 @@ await fetch(env.SLACK_WEBHOOK_URL, {
   }),
 });
 ```
-
-### Monitoring and Maintenance
-
-**Regular Checks:**
-- **Weekly**: Review Jira tickets created
-- **Monthly**: Analyze posture failure trends
-- **Quarterly**: Review and update posture check requirements
-
-**Metrics to Track:**
-- Total posture checks performed
-- Failure rate by check type
-- Failure rate by device type/OS
-- Time to remediation (ticket creation to resolution)
-
-**Scaling Considerations for large deployments (1000+ devices):**
-1. Implement batching: Group multiple failures into single tickets
-2. Add rate limiting: Prevent ticket spam from repeated failures
-3. Use KV for state: Track device compliance history
-4. Consider D1: Store historical data for trend analysis
 
 ## Future Improvements
 
