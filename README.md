@@ -2,6 +2,8 @@
 
 This Cloudflare Worker automatically creates Jira tickets when device posture checks fail in Cloudflare Zero Trust.
 
+> **⚠️ WARNING**: This is an example implementation and has not been thoroughly tested. Use at your own risk. No guarantee of functionality or suitability for production environments is provided.
+
 ## Overview
 
 The system monitors device posture logs from Cloudflare Zero Trust and automatically creates Jira tickets for any failed posture checks. This helps security teams track and respond to compliance issues quickly.
