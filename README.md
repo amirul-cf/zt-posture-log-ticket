@@ -42,24 +42,6 @@ npm install
 3. Give it a name (e.g., "Cloudflare ZT Integration")
 4. Copy the token (you won't see it again)
 
-#### Update Wrangler Configuration
-
-Edit `wrangler.jsonc` and update the `vars` section:
-
-```jsonc
-"vars": {
-  "JIRA_HOST": "your-domain.atlassian.net",
-  "JIRA_EMAIL": "your-email@example.com",
-  "JIRA_PROJECT_KEY": "PROJ",
-  "JIRA_ISSUE_TYPE": "Task"
-}
-```
-
-- **JIRA_HOST**: Your Jira domain (without https://)
-- **JIRA_EMAIL**: Email associated with your Jira account
-- **JIRA_PROJECT_KEY**: The project key where tickets will be created
-- **JIRA_ISSUE_TYPE**: Issue type (Task, Bug, Incident, etc.)
-
 ### 3. Set Secrets
 
 Set your Jira API token as a secret:
@@ -75,6 +57,12 @@ Optionally, set a secret for authenticating Logpush requests:
 wrangler secret put LOGPUSH_SECRET
 # Enter a random secure token
 ```
+
+Other secrets
+- **JIRA_HOST**: Your Jira domain (without https://)
+- **JIRA_EMAIL**: Email associated with your Jira account
+- **JIRA_PROJECT_KEY**: The project key where tickets will be created
+- **JIRA_ISSUE_TYPE**: Issue type (Task, Bug, Incident, etc.)
 
 ### 4. Deploy the Worker
 
